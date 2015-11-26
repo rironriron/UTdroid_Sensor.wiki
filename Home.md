@@ -96,3 +96,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         /* センサの利用登録を解除する */
         sensorManager.unregisterListener(this);
 ```
+
+***
+
+[トップに戻る](https://github.com/rironriron/UTdroid_Lecture/wiki)
