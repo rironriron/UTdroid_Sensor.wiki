@@ -4,13 +4,13 @@
 
 #### 確認すべきファイル
 * manifests/AndroidManifest.xml
- * アプリの属性情報
+    * アプリの属性情報
 * java/jp.ac.u_tokyo.t.utdroid_sensor/MainActivity.java
- * ロジック
+    * ロジック
 * res/layout/activity_main.xml
- * 画面レイアウト
+    * 画面レイアウト
 * res/values/strings.xml
- * 文字列の定義
+    * 文字列の定義
 
 ## SensorManager API
 * センサは何かを検知する目的で継続的に利用することが多い
@@ -23,19 +23,19 @@
 public class MainActivity extends Activity implements SensorEventListener {
 ```
 
-1. センサマネージャを初期化する
-1. 種類を指定して、端末に搭載されているセンサの一覧を取得する（搭載されているセンサ種別は機種依存）
- * TYPE_ACCELEROMETER（加速度）
- * TYPE_ORIENTATION（端末の向き）
- * TYPE_PROXIMITY（近接）
- * TYPE_LIGHT（照度）
- * TYPE_TEMPERATURE（温度）
- * など
-1. 所望のセンサがあれば、更新頻度を指定して利用登録する（更新間隔は機種依存）
- * SENSOR_DELAY_FASTEST（限界まで高い頻度）
- * SENSOR_DELAY_GAME（ゲーム用に高めの頻度）
- * SENSOR_DELAY_NORMAL（通常の頻度）
- * SENSOR_DELAY_UI（最低限の頻度）
+* センサマネージャを初期化する
+* 種類を指定して、端末に搭載されているセンサの一覧を取得する（搭載されているセンサ種別は機種依存）
+    * TYPE_ACCELEROMETER（加速度）
+    * TYPE_ORIENTATION（端末の向き）
+    * TYPE_PROXIMITY（近接）
+    * TYPE_LIGHT（照度）
+    * TYPE_TEMPERATURE（温度）
+    * など
+* 所望のセンサがあれば、更新頻度を指定して利用登録する（更新間隔は機種依存）
+    * SENSOR_DELAY_FASTEST（限界まで高い頻度）
+    * SENSOR_DELAY_GAME（ゲーム用に高めの頻度）
+    * SENSOR_DELAY_NORMAL（通常の頻度）
+    * SENSOR_DELAY_UI（最低限の頻度）
 ```
         /* センサマネージャの初期化 */
         sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
@@ -53,7 +53,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 #### 通知を受け取る
 * どのセンサ値が変化した時もonSensorChangedが呼ばれるので、センサ種別で条件分岐する
 * センサ値はevent.valuesに配列で入って来るが、何番目に何が入っているかは明示されていない
- * とはいえ、加速度センサなら[X軸,Y軸,Z軸]の順、方位センサなら[方位,ピッチ,ロール]の順がデファクト
+    * とはいえ、加速度センサなら[X軸,Y軸,Z軸]の順、方位センサなら[方位,ピッチ,ロール]の順がデファクト
 ```
     /**
      * 利用登録したセンサの内、最低1つのセンサ値が変化した時に呼ばれる
